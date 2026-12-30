@@ -1,0 +1,10 @@
+145 2l+2 = 292 {2: 2, 73: 1}
+  subgrupos de orden primo: [(7, (16, 36), []), (2, (59,), [5]), (2, (86,), [29]), (2, (144,), [5, 29])]
+  largo 5 a mano: x^2+5y^2 = 146 []
+185 2l+2 = 372 {2: 2, 3: 1, 31: 1}
+  subgrupos de orden primo: [(3, (26, 121), []), (2, (36,), [37]), (2, (149,), [5]), (2, (184,), [5, 37])]
+  largo 5 a mano: x^2+5y^2 = 186 []
+  d 5 primo 3 exponente 1 potencia impar que es +-1 mod d: None
+  d 5 primo 31 exponente 1 potencia impar que es +-1 mod d: 1
+  d 37 primo 3 exponente 1 potencia impar que es +-1 mod d: 9
+  d 37 primo 31 exponente 1 potencia impar que es +-1 mod d: None

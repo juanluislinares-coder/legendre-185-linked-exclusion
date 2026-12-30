@@ -1,10 +1,12 @@
-# No existe par de Legendre de largo 185 de la forma (a, a∘u) con u² = −1 y a fija por el grupo de multiplicadores {1, 26, 121}: una exclusión parcial
+# Los pares de Legendre enlazados de largo 145 y 185 no admiten multiplicador no trivial, con una exclusión exhaustiva en 185 para {1, 26, 121}
 
-Juan Luis Linares O. (ORCID https://orcid.org/0009-0007-6510-8409) · 29 de diciembre de 2026 · S1N
+Juan Luis Linares O. (ORCID https://orcid.org/0009-0007-6510-8409) · 29 de diciembre de 2026, versión 2 del 30 de diciembre de 2026 · S1N
 
 ## Resumen
 
 Un par de Legendre de largo impar n son dos listas a, b de ±1, cada una de suma 1, con PAF_a(s) + PAF_b(s) = −2 para todo s ≠ 0. El largo 185 es uno de los ocho menores que 200 para los que no se conoce ningún par. Informamos un cálculo completo hecho dentro de S1N, el proyecto de una inteligencia artificial de optimización creada por el autor: **no existe par de Legendre de largo 185 en que a quede fija por el grupo de multiplicadores H = {1, 26, 121} y b sea a leída de u en u, con u una raíz cuadrada de −1 módulo 185.** Dos compresiones redujeron el espacio a 5.940 casos y 249.396.565.830 listas, todas revisadas. Es una exclusión parcial: no decide si existe un par de Legendre de largo 185. No hallamos publicación anterior de este resultado; ver la sección 6.
+
+**Versión 2 (30 de diciembre de 2026).** Agregamos el Teorema A: en un par de Legendre enlazado de largo 145 o 185, la primera fila no queda fija por ningún multiplicador h ≠ 1, ni siquiera salvo traslación. Todo caso salvo {1, 26, 121} en 185 se prueba a mano; una parte ya se conocía (sección 9.5). Agregamos también el Teorema B: ningún par de Legendre de largo 185, enlazado o no, tiene sus dos comprimidas a largo 37 simétricas. Ver la sección 9.
 
 ## 1. Introducción
 
@@ -119,9 +121,71 @@ El control en el largo 65:
     CASOS=c65.txt SALIDA=o65_both.txt ./agota 65 16 5 13 8 18
     python3 code/control_65_dos.py o65_both.txt
 
-## 9. Agradecimientos y uso de IA
+## 9. Versión 2: sin multiplicador en los largos 145 y 185
 
-Juan Luis Linares O. dirigió el trabajo dentro de S1N, el proyecto de una inteligencia artificial de optimización creada por el autor. Los programas de este paquete son C y Python sueltos; Claude (Anthropic) los escribió, y esta nota, bajo su dirección. GPT (OpenAI Codex) hizo la lectura independiente de la sección 5 y arbitró la nota; otra sesión de Claude la arbitró de nuevo con programas propios. El método sigue a [5]; el censo de [6] mostró que este grupo estaba sin decidir.
+Agregada el 30 de diciembre de 2026. Los índices están en Z/lZ; un par enlazado es un par de Legendre con b_i = a_{u i}, u² ≡ −1 (mód l).
+
+**Teorema A.** Sea l = 145 o 185 y (a, b) un par de Legendre enlazado de largo l. No hay unidad h ≢ 1 (mód l) ni c con a_{h i + c} = a_i para todo i.
+
+**Teorema B.** Ningún par de Legendre de largo 185, enlazado o no, tiene simétricas sus dos comprimidas a largo 37 (para cada fila, C_{c−r} = C_r para algún c). En particular, ninguno tiene las dos filas fijas, salvo traslación, por multiplicadores ≡ −1 (mód 37), como 36 o 184.
+
+Ninguno de los dos teoremas decide si existe un par de Legendre de largo 145 o 185.
+
+### 9.1 Traslaciones y orden primo
+
+Lema 0. Sea t = Σ i·a_i. Si a_{h i + c} = a_i para todo i, como Σ a_i = 1 resulta c ≡ (1 − h)t. Así, a desplazada en t queda fija por h sin traslación, y b desplazada en u⁻¹t mantiene el enlace. Una potencia de una afinidad es afinidad, así que basta tratar los subgrupos de orden primo.
+
+| Largo | Subgrupo de orden primo | Prueba | Ya cubierto por |
+|---|---|---|---|
+| 145 | {1, 59}, {1, 144} (≡ −1 mód 5) | 9.2 | — |
+| 145 | {1, 86} (≡ −1 mód 29) | 9.4 | — |
+| 145 | ⟨16⟩, orden 7 | 9.3 | censo de [6], por tipo |
+| 185 | {1, 149} (≡ −1 mód 5) | 9.2 | [10, Corolario 3.2] con q = 31 |
+| 185 | {1, 184} | 9.2 y Teorema B | [10, Corolario 3.2] |
+| 185 | {1, 36} (≡ −1 mód 37) | Teorema B | — |
+| 185 | {1, 26, 121} | Secciones 3–5 (recorrido completo) | — |
+
+### 9.2 Compresión a largo 5
+
+En un par enlazado la comprimida de b es una permutación de la de a, así que cada una tiene Σ C_r² = l − m + 1, con m = l/5. Si h ≡ −1 (mód 5), C = (C0, C1, C2, C2, C1). Con S = C1 + C2 y D = C1 − C2 (ambos pares) sale (5S − 2)² + 5D² = 20m + 4, o sea x² + 5y² = 5m + 1. Eso da 146 para l = 145 y 186 para l = 185. Los dos son ≡ 2 (mód 8), y x² + 5y² sólo toma los valores 0, 1, 4, 5 y 6 módulo 8.
+
+### 9.3 Largo 145 y el grupo de orden 7 (hallado por GPT)
+
+Cada clase de restos módulo 5 tiene un punto fijo y cuatro órbitas de 7, así que C_j ≡ ±1 (mód 14). Como Σ C_j² = 117 < 13², todo C_j valdría ±1, y entonces la suma sería 5. La misma cota excluye pares no enlazados con las dos filas fijas (10 ≠ 234). Un recorrido completo (code/directo.c, 2^25 filas) coincide.
+
+### 9.4 Largo 145 y {1, 86} (hallado por GPT)
+
+Sea α el coeficiente de Fourier de la comprimida a 29 en un carácter primitivo, σ la acción de u = 12 y X = α + iσ(α) en K = Q(ζ29)⁺(i). Entonces X·X̄ = 292 = 4·73. τ = Frob₇₃⁷ actúa como σ (73⁷ ≡ −12 mód 29) y fija i (73 ≡ 1 mód 4), así que τX = iX̄. Como τ fija cada primo sobre 73, v(X) = v(X̄), y v(292) sería par. Es 1. Esta prueba necesita el enlace. Una cuenta completa (code/simetrica.c) también da 0.
+
+### 9.5 Prueba del Teorema B y trabajos anteriores
+
+Tras recentrar, cada fila tiene coeficiente real: α, β ∈ Q(ζ37)⁺ y α² + β² = 372. Los primos sobre 3 tienen grado de residuo 9. Como 3⁹ ≡ 3 (mód 4), −1 no es cuadrado en F_{3⁹}, así que v₃(α² + β²) es par. Pero v₃(372) = 1. Es [10, Lema 3.1] con grado de residuo impar en vez de 1; o, lo que es lo mismo, la condición de autoconjugación de Turyn [11], porque 3⁹ ≡ −1 (mód 148). El método es conocido; no hallamos su aplicación al largo 185.
+
+Trabajos anteriores. [10, Corolario 3.2] ya excluye, para todo par con un grupo de multiplicadores común cuya imagen módulo 5 sea {±1}, las clases {1, 149} y {1, 184} de largo 185. El censo de [6] elimina, por tipo (orden 7, 25 órbitas), el grupo de orden 7 de largo 145; no leímos el código del censo. La restricción por órbitas de 9.3 se parece a [12]. El 30 de diciembre de 2026 buscamos en Zenodo (71 fichas), GitHub (28 repositorios) y arXiv (15 artículos) por fecha. Lo nuevo, hasta donde hallamos, es 9.2 en largo 145, 9.4, el Teorema B para {1, 36} y las secciones 3–5.
+
+### 9.6 Controles, archivos y órdenes
+
+simetrica da 2 en los largos primos 13, 29 y 37, donde el par de restos cuadráticos es simétrico. directo da 2 y 234 en largo 13, y 6 en largo 29 (h = 7). La regla del Teorema B no prohíbe ninguno de 308 largos primos p ≡ 1 (mód 4), donde hay pares simétricos; esto muestra coherencia, no es prueba.
+
+| Archivo | Contenido |
+|---|---|
+| code/simetrica.c | Cuenta todas las comprimidas simétricas de un par enlazado |
+| code/directo.c | Cuenta todas las filas fijas por un grupo |
+| data/v2/salida_simetrica_185_37.txt | 185 a largo 37: 0 (1.089 s de procesador, 1,4 MB) |
+| data/v2/salida_directo_145_orden7.txt | Controles y 145 con ⟨16⟩: 0 |
+| data/v2/salida_aritmetica_185_145.txt | La aritmética de 9.2 y 9.5 |
+
+    cc -O2 -o simetrica code/simetrica.c
+    ./simetrica 13 13 5; ./simetrica 29 29 12; ./simetrica 37 37 6
+    ./simetrica 145 29 12
+    ./simetrica 185 37 43
+    cc -O2 -o directo code/directo.c
+    ./directo 13 12 5; ./directo 29 7 12
+    ./directo 145 16 12 17
+
+## 10. Agradecimientos y uso de IA
+
+Juan Luis Linares O. dirigió el trabajo dentro de S1N, el proyecto de una inteligencia artificial de optimización creada por el autor. Los programas de este paquete son C y Python sueltos; Claude (Anthropic) los escribió, y esta nota, bajo su dirección. GPT (OpenAI Codex) hizo la lectura independiente de la sección 5 y arbitró la nota; otra sesión de Claude la arbitró de nuevo con programas propios. El método sigue a [5]; el censo de [6] mostró que este grupo estaba sin decidir. En la versión 2, GPT halló las pruebas de 9.3 y 9.4 y leyó el resto, y otra sesión de Claude la arbitró; sus correcciones están aplicadas.
 
 ## Referencias
 
@@ -134,5 +198,8 @@ Juan Luis Linares O. dirigió el trabajo dentro de S1N, el proyecto de una intel
 [7] B. Blackthorn, Conductor descent and exact exclusions for Legendre pairs, Zenodo, 17 de diciembre de 2026. doi:10.5281/zenodo.25343839 (versión 1.0.0).
 [8] J. S. Turner, I. S. Kotsireas, D. A. Bulutoglu y A. J. Geyer, A Legendre pair of length 77 using complementary binary matrices with fixed marginals, Des. Codes Cryptogr. 89 (2021), 1321–1333. doi:10.1007/s10623-021-00862-y.
 [9] M. D. Stapleton, Resolution of open Legendre pair length l = 195 and two-circulant-core Hadamard matrix H_392 via pure-omega orbit-space tabu search and zero-choice Lean 4.36.0, Zenodo, 4 de diciembre de 2026. doi:10.5281/zenodo.24803808.
+[10] Z. Liu, A density-one obstruction to quadratic-residue multipliers of Legendre pairs, Zenodo, 2026. doi:10.5281/zenodo.22650585; later record doi:10.5281/zenodo.23269526.
+[11] R. J. Turyn, Character sums and difference sets, Pacific J. Math. 15 (1965), 319–346.
+[12] A. F. Ramos, D. B. Hulak and R. J. G. B. de Queiroz, Multiplier obstructions for Legendre pairs of length 333, arXiv:2607.20765v2 (2026).
 
 Licencia: CC BY 4.0 para el texto; MIT para los programas.

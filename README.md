@@ -1,10 +1,12 @@
-# No Legendre pair of length 185 of the form (a, a∘u) with u² = −1 and a fixed by the multiplier group {1, 26, 121}: a partial exclusion
+# Linked Legendre pairs of lengths 145 and 185 admit no nontrivial multiplier, with an exhaustive exclusion at 185 for {1, 26, 121}
 
-Juan Luis Linares O. (ORCID https://orcid.org/0009-0007-6510-8409) · 29 December 2026 · S1N
+Juan Luis Linares O. (ORCID https://orcid.org/0009-0007-6510-8409) · 29 December 2026, version 2 of 30 December 2026 · S1N
 
 ## Abstract
 
 A Legendre pair of odd length n is a pair of ±1 sequences a, b, each of sum 1, with PAF_a(s) + PAF_b(s) = −2 for every s ≠ 0. Length 185 is one of the eight lengths below 200 for which no pair is known. We report an exhaustive computation carried out within S1N, the project of an optimization artificial intelligence created by the author: **there is no Legendre pair of length 185 in which a is fixed by the multiplier group H = {1, 26, 121} and b is the decimation of a by a square root of −1 modulo 185.** The search space was reduced by two compressions to 5,940 cases and 249,396,565,830 sequences, all of them examined. This is a partial exclusion. It does not decide whether a Legendre pair of length 185 exists. We found no earlier publication of this result; see Section 6.
+
+**Version 2 (30 December 2026).** We add Theorem A: in a linked Legendre pair of length 145 or 185, the first sequence is fixed by no multiplier h ≠ 1, even up to translation. Every case except {1, 26, 121} at 185 is proved by hand; parts were already known (Section 9.5). We also add Theorem B: no Legendre pair of length 185, linked or not, has both compressions to length 37 symmetric. See Section 9.
 
 ## 1. Introduction
 
@@ -119,9 +121,71 @@ The control at length 65:
     CASOS=c65.txt SALIDA=o65_both.txt ./agota 65 16 5 13 8 18
     python3 code/control_65_dos.py o65_both.txt
 
-## 9. Acknowledgements and use of AI
+## 9. Version 2: no multiplier at lengths 145 and 185
 
-Juan Luis Linares O. directed the work within S1N, the project of an optimization artificial intelligence created by the author. The programs of this package are standalone C and Python; Claude (Anthropic) wrote them and this note under his direction. GPT (OpenAI Codex) gave the independent reading of Section 5 and refereed the note; a separate Claude session refereed it again with its own programs. The method follows [5]; the census of [6] showed that this group was undecided.
+Added on 30 December 2026. Indices are in Z/lZ; a linked pair is a Legendre pair with b_i = a_{u i}, u² ≡ −1 (mod l).
+
+**Theorem A.** Let l = 145 or 185 and let (a, b) be a linked Legendre pair of length l. There is no unit h ≢ 1 (mod l) and no c with a_{h i + c} = a_i for all i.
+
+**Theorem B.** No Legendre pair of length 185, linked or not, has both compressions to length 37 symmetric (for each row, C_{c−r} = C_r for some c). In particular, no Legendre pair of length 185 has both rows fixed, up to translation, by multipliers ≡ −1 (mod 37), such as 36 or 184.
+
+Neither theorem decides whether a Legendre pair of length 145 or 185 exists.
+
+### 9.1 Translations and prime order
+
+Lemma 0. Let t = Σ i·a_i. If a_{h i + c} = a_i for all i, then, since Σ a_i = 1, c ≡ (1 − h)t. So a shifted by t is fixed by h with no translation, and b shifted by u⁻¹t keeps the link. A power of an affine map is affine, so it is enough to treat subgroups of prime order.
+
+| Length | Subgroup of prime order | Proof | Already covered by |
+|---|---|---|---|
+| 145 | {1, 59}, {1, 144} (≡ −1 mod 5) | 9.2 | — |
+| 145 | {1, 86} (≡ −1 mod 29) | 9.4 | — |
+| 145 | ⟨16⟩, order 7 | 9.3 | census of [6], by type |
+| 185 | {1, 149} (≡ −1 mod 5) | 9.2 | [10, Corollary 3.2] with q = 31 |
+| 185 | {1, 184} | 9.2 and Theorem B | [10, Corollary 3.2] |
+| 185 | {1, 36} (≡ −1 mod 37) | Theorem B | — |
+| 185 | {1, 26, 121} | Sections 3–5 (exhaustive search) | — |
+
+### 9.2 Compression to length 5
+
+In a linked pair the compression of b is a permutation of that of a, so each has Σ C_r² = l − m + 1, with m = l/5. If h ≡ −1 (mod 5), C = (C0, C1, C2, C2, C1). With S = C1 + C2 and D = C1 − C2 (both even), this gives (5S − 2)² + 5D² = 20m + 4, that is x² + 5y² = 5m + 1. That is 146 for l = 145 and 186 for l = 185. Both are ≡ 2 (mod 8), and x² + 5y² takes only the values 0, 1, 4, 5 and 6 modulo 8.
+
+### 9.3 Length 145 and the group of order 7 (found by GPT)
+
+Each residue class modulo 5 has one fixed point and four orbits of size 7, so C_j ≡ ±1 (mod 14). Since Σ C_j² = 117 < 13², every C_j would be ±1, and then the sum would be 5. The same bound excludes pairs that are not linked but have both rows fixed (10 ≠ 234). An exhaustive check (code/directo.c, 2^25 sequences) agrees.
+
+### 9.4 Length 145 and {1, 86} (found by GPT)
+
+Let α be the Fourier coefficient of the 29-compression at a primitive character, σ the action of u = 12, and X = α + iσ(α) in K = Q(ζ29)⁺(i). Then X·X̄ = 292 = 4·73. τ = Frob₇₃⁷ acts as σ (73⁷ ≡ −12 mod 29) and fixes i (73 ≡ 1 mod 4), so τX = iX̄. Since τ fixes every prime above 73, v(X) = v(X̄), and v(292) would be even. It is 1. This proof needs the link. An exhaustive count (code/simetrica.c) also gives 0.
+
+### 9.5 Proof of Theorem B, and earlier work
+
+After recentring, each row has a real coefficient: α, β ∈ Q(ζ37)⁺ and α² + β² = 372. The primes above 3 have residue degree 9. Since 3⁹ ≡ 3 (mod 4), −1 is not a square in F_{3⁹}, so v₃(α² + β²) is even. But v₃(372) = 1. This is [10, Lemma 3.1] with odd residue degree instead of degree 1; equivalently, Turyn's self-conjugacy condition [11], since 3⁹ ≡ −1 (mod 148). The method is known; we did not find its application to length 185.
+
+Earlier work. [10, Corollary 3.2] already excludes, for every pair with a common multiplier group whose image modulo 5 is {±1}, the classes {1, 149} and {1, 184} at length 185. The census of [6] eliminates, by type (order 7, 25 orbits), the group of order 7 at length 145; we did not read the census code. The orbit restriction in 9.3 is similar to [12]. On 30 December 2026 we searched Zenodo (71 records), GitHub (28 repositories) and arXiv (15 papers) by date. The new parts, as far as we found, are 9.2 at length 145, 9.4, Theorem B for {1, 36}, and Sections 3–5.
+
+### 9.6 Controls, files and commands
+
+simetrica gives 2 at the prime lengths 13, 29 and 37, where the quadratic-residue pair is symmetric. directo gives 2 and 234 at length 13 and 6 at length 29 (h = 7). The rule of Theorem B forbids none of 308 prime lengths p ≡ 1 (mod 4), where symmetric pairs exist; this shows consistency, not proof.
+
+| File | Content |
+|---|---|
+| code/simetrica.c | All symmetric compressions of a linked pair, counted |
+| code/directo.c | All sequences fixed by a group, counted |
+| data/v2/salida_simetrica_185_37.txt | 185 at length 37: 0 (1,089 s of CPU, 1.4 MB) |
+| data/v2/salida_directo_145_orden7.txt | Controls and 145 with ⟨16⟩: 0 |
+| data/v2/salida_aritmetica_185_145.txt | The arithmetic of 9.2 and 9.5 |
+
+    cc -O2 -o simetrica code/simetrica.c
+    ./simetrica 13 13 5; ./simetrica 29 29 12; ./simetrica 37 37 6
+    ./simetrica 145 29 12
+    ./simetrica 185 37 43
+    cc -O2 -o directo code/directo.c
+    ./directo 13 12 5; ./directo 29 7 12
+    ./directo 145 16 12 17
+
+## 10. Acknowledgements and use of AI
+
+Juan Luis Linares O. directed the work within S1N, the project of an optimization artificial intelligence created by the author. The programs of this package are standalone C and Python; Claude (Anthropic) wrote them and this note under his direction. GPT (OpenAI Codex) gave the independent reading of Section 5 and refereed the note; a separate Claude session refereed it again with its own programs. The method follows [5]; the census of [6] showed that this group was undecided. For version 2, GPT found the proofs of 9.3 and 9.4 and read the rest, and a separate Claude session refereed it; their corrections are applied.
 
 ## References
 
@@ -134,5 +198,8 @@ Juan Luis Linares O. directed the work within S1N, the project of an optimizatio
 [7] B. Blackthorn, Conductor descent and exact exclusions for Legendre pairs, Zenodo, 17 December 2026. doi:10.5281/zenodo.25343839 (version 1.0.0).
 [8] J. S. Turner, I. S. Kotsireas, D. A. Bulutoglu and A. J. Geyer, A Legendre pair of length 77 using complementary binary matrices with fixed marginals, Des. Codes Cryptogr. 89 (2021), 1321–1333. doi:10.1007/s10623-021-00862-y.
 [9] M. D. Stapleton, Resolution of open Legendre pair length l = 195 and two-circulant-core Hadamard matrix H_392 via pure-omega orbit-space tabu search and zero-choice Lean 4.36.0, Zenodo, 4 December 2026. doi:10.5281/zenodo.24803808.
+[10] Z. Liu, A density-one obstruction to quadratic-residue multipliers of Legendre pairs, Zenodo, 2026. doi:10.5281/zenodo.22650585; later record doi:10.5281/zenodo.23269526.
+[11] R. J. Turyn, Character sums and difference sets, Pacific J. Math. 15 (1965), 319–346.
+[12] A. F. Ramos, D. B. Hulak and R. J. G. B. de Queiroz, Multiplier obstructions for Legendre pairs of length 333, arXiv:2607.20765v2 (2026).
 
 License: CC BY 4.0 for the text; MIT for the code.

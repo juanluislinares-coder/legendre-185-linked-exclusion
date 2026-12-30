@@ -1,0 +1,19 @@
+l=185 d=37 u=6 : comprimidas simetricas 0
+     5651.74 real      1088.79 user         4.66 sys
+             1425408  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 273  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+              554670  involuntary context switches
+      24014342304963  instructions retired
+       4447992636907  cycles elapsed
+             1032504  peak memory footprint

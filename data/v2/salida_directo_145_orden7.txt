@@ -1,0 +1,7 @@
+l=13 h=12 orbitas=7 filas=128 con suma 1=20 | u=5 soluciones 2
+l=13 h=1 orbitas=13 filas=8192 con suma 1=1716 | u=5 soluciones 234
+l=29 h=12 orbitas=8 filas=256 con suma 1=0 | u=12 soluciones 0
+l=29 h=7 orbitas=5 filas=32 con suma 1=6 | u=12 soluciones 6
+l=145 h=16 orbitas=25 filas=33554432 con suma 1=1847560 | u=12 soluciones 0 | u=17 soluciones 0
+        0.75 real         0.75 user         0.00 sys
+             1032504  peak memory footprint
